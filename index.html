@@ -1,0 +1,51 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <meta charset='utf-8'>
+    <meta name='viewport' content='width=device-width, initial-scale=1.0, user-scalable=no'>
+    <title>GPS Location-Based AR - FIXED</title>
+    
+    <script src="https://aframe.io/releases/1.5.0/aframe.min.js"></script>
+    
+    <script src="https://raw.githack.com/AR-js-org/AR.js/master/aframe/build/aframe-ar.js"></script>
+    <script src="https://raw.githack.com/AR-js-org/AR.js/master/three.js/build/ar-nft.js"></script>
+
+    <script>
+        window.onload = function() {
+            if (navigator.geolocation) {
+                navigator.geolocation.getCurrentPosition(function() {
+                    console.log("GPSアクセスが許可されました。");
+                }, function(error) {
+                    alert("位置情報（GPS）へのアクセスを許可してください。");
+                });
+            } else {
+                alert("お使いのブラウザは位置情報APIをサポートしていません。");
+            }
+        };
+    </script>
+</head>
+<body style='margin : 0px; overflow: hidden;'>
+
+    <a-scene 
+        vr-mode-ui="enabled: false" 
+        embedded 
+        arjs='sourceType: webcam; debugUIEnabled: false;'
+        location-based="gpsMinAccuracy: 50; allowedDevices: any"
+        >
+
+        <a-entity
+            gltf-model="./pink_character.glb"
+            
+            loading-status 
+
+            location-based-check="lat: 35.65858; lon: 139.74543;"
+            
+            scale="2 2 2"
+            
+            >
+        </a-entity>
+
+        <a-camera gps-camera rotation-reader></a-camera>
+    </a-scene>
+</body>
+</html>
